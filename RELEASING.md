@@ -49,7 +49,7 @@ A consuming project depends on three things: the keys of `docs/partition.yml`, t
    apm compile                                       # each project
    ```
 
-   APM 0.38 or later. Claude: twelve skills in `.claude/skills/`, `.claude/agents/spec-auditor.md`, `AGENTS.md` holding the instruction once, a `CLAUDE.md` with the line `@AGENTS.md`, and no `.claude/rules/partition.md`. Copilot: twelve skills in `.agents/skills/`, `.github/agents/spec-auditor.agent.md`, `.github/instructions/partition.instructions.md` with `applyTo: '**'`, and after `apm compile` no `AGENTS.md` and no `.github/copilot-instructions.md`. No error.
+   APM 0.39.2 or later. Claude: twelve skills in `.claude/skills/`, `.claude/agents/spec-auditor.md`, `.claude/rules/partition.md` holding the instruction once, scoped to every file (`paths:` with `"**"`), and after `apm compile` no `AGENTS.md` and no `CLAUDE.md`. Copilot: twelve skills in `.agents/skills/`, `.github/agents/spec-auditor.agent.md`, `.github/instructions/partition.instructions.md` with `applyTo: '**'`, and after `apm compile` no `AGENTS.md` and no `.github/copilot-instructions.md`. No error.
 
 4. **Open the release pull request.** Commit the release on a branch of its own, push the branch, and open a pull request on this repository. Once its CI is green, squash-merge it: the release is one commit on `main`.
 
@@ -77,7 +77,7 @@ A consuming project depends on three things: the keys of `docs/partition.yml`, t
    apm view elie29/partition versions      # the new tag is listed
    ```
 
-   then, in a project that uses the package, `apm outdated`, the new tag in its `apm.yml`, `apm install` and `apm compile`, as the README's _Update_ says: `apm update` does not move a pinned tag.
+   then, in a project that uses the package, `apm outdated`, the new tag in its `apm.yml`, `apm install` and `apm compile` (`apm compile --clean` on Claude Code), as the README's _Update_ says: `apm update` does not move a pinned tag.
 
 Never move or delete a tag once it is pushed: the lockfile of every consuming project pins the commit behind it. A mistake is fixed by the next patch version.
 

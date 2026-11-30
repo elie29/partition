@@ -73,7 +73,7 @@ Skill: `partition-shape`. Once a boundary is decided, `partition-reshape` carrie
 
 ## Install
 
-You need the [APM CLI](https://microsoft.github.io/apm) 0.38 or later, Git and Node.js 22 or later. Python 3 and Bash are used by one skill (`partition-gate`) and by the optional hook.
+You need the [APM CLI](https://microsoft.github.io/apm) 0.39.2 or later, Git and Node.js 22 or later. Python 3 and Bash are used by one skill (`partition-gate`) and by the optional hook.
 
 From the root of your project, pick one target per project, then compile:
 
@@ -87,7 +87,7 @@ apm install elie29/partition#v1.1.0 --target copilot
 apm compile
 ```
 
-On APM 0.37 or earlier, upgrade first: `apm self-update`, or `pipx upgrade apm-cli` for a pipx install.
+On an older APM, upgrade first: `apm self-update`, or `pipx upgrade apm-cli` for a pipx install.
 
 While the repository is private, give APM a credential first: `apm auth github.com`.
 
@@ -97,9 +97,9 @@ What lands in your project:
 | --- | --- | --- |
 | 12 skills | `.claude/skills/partition-*/` | `.agents/skills/partition-*/` |
 | 1 agent | `.claude/agents/spec-auditor.md` | `.github/agents/spec-auditor.agent.md` |
-| 1 always-on instruction | `AGENTS.md`, which `CLAUDE.md` imports | `.github/instructions/partition.instructions.md`, scoped to every file (`**`) |
+| 1 always-on instruction | `.claude/rules/partition.md`, scoped to every file (`**`) | `.github/instructions/partition.instructions.md`, scoped to every file (`**`) |
 
-On Claude Code, since APM 0.38, `apm compile` writes the instruction into `AGENTS.md` and a `CLAUDE.md` that imports it with the line `@AGENTS.md`; `apm install` alone leaves the instruction out of every session. If your project already has its own `CLAUDE.md` at its root, APM never changes it, and the instruction stays in `.claude/rules/partition.md`, which Claude Code loads at session start: nothing more to do. To use `AGENTS.md` instead, add the line `@AGENTS.md` to your `CLAUDE.md`, then run `apm install` and `apm compile`; your rules scoped to a folder move with it, into that folder's `AGENTS.md`. APM then leaves your `CLAUDE.md` as it is. A `.claude/CLAUDE.md` is not read as your own: APM generates the root `CLAUDE.md` beside it, at every `apm compile`. To keep one file, move its text to a `CLAUDE.md` at the root that holds the line `@AGENTS.md`, and delete `.claude/CLAUDE.md`. On Copilot, `apm compile` writes nothing: Partition writes no `AGENTS.md` and no `.github/copilot-instructions.md` there.
+On Claude Code, `apm install` deploys the instruction to `.claude/rules/partition.md`, which Claude Code loads at session start, and `apm compile` leaves it there: Partition writes no `AGENTS.md` and no `CLAUDE.md`, and never changes your own `CLAUDE.md` or `.claude/CLAUDE.md`. A project compiled with APM 0.38 has the instruction in `AGENTS.md`, imported by the `CLAUDE.md` APM generated, and keeps it there until an update changes the instruction, as [Update](#update) says. On Copilot, `apm compile` writes nothing: Partition writes no `AGENTS.md` and no `.github/copilot-instructions.md` there.
 
 Commit `apm.yml`, `apm.lock.yaml` and the deployed files, so every clone has them. APM ignores `apm_modules/` for you; it is a download folder you can delete, and `apm install` recreates it from the lockfile.
 
@@ -107,24 +107,22 @@ Commit `apm.yml`, `apm.lock.yaml` and the deployed files, so every clone has the
 
 ## Update
 
-Your project pins a tag. `apm update` does not move it: it refreshes within the ref you pinned, and a tag is already at its latest. Move to a newer version with these steps, on the one target your project uses, with APM 0.38 or later.
+Your project pins a tag. `apm update` does not move it: it refreshes within the ref you pinned, and a tag is already at its latest. Move to a newer version with these steps, on the one target your project uses, with APM 0.39.2 or later.
 
-1. **See what is behind.** `apm --version` is 0.38 or later, and `apm outdated` lists the newer tag. Read its entry in `CHANGELOG.md`: it says what changes for your project.
-2. **On Claude Code, keep one `CLAUDE.md`, before installing**: `apm install` reads it to choose where the instruction goes, and a line `@AGENTS.md` added after it moves nothing. A project with its own `CLAUDE.md` at its root keeps the instruction in `.claude/rules/partition.md`; adding the line `@AGENTS.md` to it is a choice, as [Install](#install) says. A `.claude/CLAUDE.md` does not count: APM generates the root `CLAUDE.md` beside it. To keep one file, move its text to a `CLAUDE.md` at the root that holds the line `@AGENTS.md`, and delete `.claude/CLAUDE.md`. APM leaves that file as it is.
-3. **Pin the new tag** in `apm.yml`: `elie29/partition#vX.Y.Z`.
-4. **Install**: `apm install`. On Claude Code, moving to APM 0.38, it removes the `.claude/rules/partition.md` APM wrote before, unless your own `CLAUDE.md` does not import `@AGENTS.md`.
+1. **See what is behind.** `apm --version` is 0.39.2 or later, and `apm outdated` lists the newer tag. Read its entry in `CHANGELOG.md`: it says what changes for your project.
+2. **Pin the new tag** in `apm.yml`: `elie29/partition#vX.Y.Z`.
+3. **Install**: `apm install`. On Claude Code, it keeps the instruction in `.claude/rules/partition.md`. A project compiled with APM 0.38 keeps it in `AGENTS.md` while the new version leaves the instruction unchanged; when it changes, `apm install` deploys it to `.claude/rules/partition.md`, and the next step removes the old `AGENTS.md`.
 
-   When it fails with `Invalid local package path ''` and restores the deployed files, the lockfile was written by an older APM (seen with one written by APM 0.33). Delete it and install once with `--force`: without the lockfile, APM no longer knows the files it deployed and refuses to overwrite them. `--force` overwrites every file the package deploys, a deployed copy you edited by hand included, so read `git status` afterwards. On Claude Code, the `.claude/rules/partition.md` an earlier version deployed is no longer in the new lockfile, so APM does not remove it: delete it by hand, or the instruction stays in that file, at its old version.
+   When it fails with `Invalid local package path ''` and restores the deployed files, the lockfile was written by an older APM (seen with one written by APM 0.33). Delete it and install once with `--force`: without the lockfile, APM no longer knows the files it deployed and refuses to overwrite them. `--force` overwrites every file the package deploys, a deployed copy you edited by hand included, so read `git status` afterwards.
 
    ```bash
    rm apm.lock.yaml
    apm install --force
-   rm -f .claude/rules/partition.md   # Claude Code only
    ```
 
-5. **Compile**: `apm compile`. On Claude Code, it writes the instruction into `AGENTS.md`, which `CLAUDE.md` imports. On Copilot, after updating from 1.0.0, it removes the `.github/copilot-instructions.md` APM generated for 1.0.0, which would load the instruction a second time; delete that file by hand if it remains.
-6. **Check.** Run the budget of your target, `node .claude/skills/partition-budget/scripts/budget.mjs` or `node .agents/skills/partition-budget/scripts/budget.mjs`. On Claude Code, its _Loaded by every session_ lists `AGENTS.md (imported by CLAUDE.md)`, or `.claude/rules/partition.md (instruction)` when your own `CLAUDE.md` does not import it, never both. Then open a fresh session, as [Check the install](#install) says.
-7. **Commit** `apm.yml`, `apm.lock.yaml` and the deployed files, with `AGENTS.md`, `CLAUDE.md` and the files the update removed.
+4. **Compile**: on Claude Code, `apm compile --clean`. When the update moved the instruction from `AGENTS.md` to `.claude/rules/partition.md`, it removes that `AGENTS.md`, which would load the old text as well, and most often the `CLAUDE.md` APM generated; an `AGENTS.md` you wrote by hand stays. Then look at the `CLAUDE.md` at the root: if it still holds the line `@AGENTS.md` while `AGENTS.md` is gone, delete it when APM generated it (it says `Generated by APM CLI`); when you wrote it, remove that line only. Keep your own `CLAUDE.md` in every case: `--clean` warns about it each time ("Delete or rename it manually if duplicate context is unwanted"), and that warning does not apply to it. On Copilot, `apm compile`: after updating from 1.0.0, it removes the `.github/copilot-instructions.md` APM generated for 1.0.0, which would load the instruction a second time; delete that file by hand if it remains.
+5. **Check.** Run the budget of your target, `node .claude/skills/partition-budget/scripts/budget.mjs` or `node .agents/skills/partition-budget/scripts/budget.mjs`. On Claude Code, its _Loaded by every session_ lists `.claude/rules/partition.md (instruction)`, or `AGENTS.md (imported by CLAUDE.md)` while a project compiled with APM 0.38 keeps the instruction there, never both. Then open a fresh session, as [Check the install](#install) says.
+6. **Commit** `apm.yml`, `apm.lock.yaml`, the deployed files and those `apm compile` wrote, with the files the update removed.
 
 A project that installed 1.0.0 on both targets keeps one: run `apm install` with `--target claude` or `--target copilot` alone, delete the other target's Partition files listed in [Install](#install), and, when you keep Copilot, delete the `AGENTS.md` that `apm compile` generated for 1.0.0, unless you wrote it by hand. Otherwise the instruction loads two or three times.
 
