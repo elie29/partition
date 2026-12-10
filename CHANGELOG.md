@@ -10,6 +10,9 @@ All notable changes to this package. The format follows [Keep a Changelog](https
 
 ### Fixed
 
+- The step-by-step guide says it runs the same on GitHub Copilot: its README and step 00 name the target, `--target copilot`, and where the team's rules go, `AGENTS.md` or `.github/copilot-instructions.md`; the README says to read that file wherever steps 00 and 01 name `CLAUDE.md`, and `.agents/` and `.github/` where step 00 names `.claude/`. Only steps 00 and 01 named Claude Code, which read as a package for Claude Code alone.
+- _Set up a project_ names the Copilot files beside Claude Code's: the entry file to migrate, `AGENTS.md` or `.github/copilot-instructions.md`; where a deployed rule lands, `.github/instructions/`; how the budget lists the instruction.
+- The README's _Install_ says never to edit a deployed file, which `apm install` then keeps and stops updating, and to exclude the instruction and the rule files from a Markdown linter that flags their `###` headings rather than change them.
 - The README's _Update_ moves to a newer version by changing the tag in `apm.yml`, then `apm install` and `apm compile`: `apm update` does not move a pinned tag. It also says what to do when `apm install` fails with `Invalid local package path ''` on a lockfile written by an older APM: delete `apm.lock.yaml` and run `apm install --force` once.
 - The README's _Update_ is a list of steps for the consuming project: check APM and see what is behind, pin the new tag, install, compile, check with the budget and a fresh session, commit.
 

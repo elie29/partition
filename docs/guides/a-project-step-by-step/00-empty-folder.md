@@ -10,7 +10,7 @@ You start from nothing: an empty folder, `partition-commerce`, and the rules the
 - [TL, architect] The team's rules, [`.claude/CLAUDE.md`](00-provided/.claude/CLAUDE.md), each from the role that owns it: constructor injection, no controller calling a repository, one package per bounded context, a domain without Spring, a merged migration never edited, the API generated from its contract, never log a card number, plans in `docs/plans/`. Keep it as it is: step 01 migrates it.
 - [TL] The license, [`LICENSE`](00-provided/LICENSE), MIT. All three are in [`00-provided/`](00-provided/).
 
-You build the skeleton once, then install the package with APM, for Claude Code: `apm install elie29/partition --target claude`.
+You build the skeleton once, then install the package with APM, for Claude Code: `apm install elie29/partition --target claude`. On GitHub Copilot: `--target copilot`, and the team's rules in `AGENTS.md`; [the guide's README](README.md) says what else changes.
 
 ## What you ask
 

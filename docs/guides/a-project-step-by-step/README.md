@@ -2,6 +2,8 @@
 
 The example of [where a rule lives](../where-a-rule-lives.md), built for real: two areas, `billing` and `catalog`, and the four rules A–D, grown from an empty folder to the end in a project named `partition-commerce`. The guide is a demonstration, meant to be read: it shows how, when and why `partition` takes part. The answers in it are the authors'; on your project they are yours. It gives the essential moves, and leaves the thinking in between to you.
 
+The guide is told on Claude Code; it runs the same on GitHub Copilot. Only steps 00 and 01 name the assistant: on Copilot, install with `--target copilot`, keep the team's rules in `AGENTS.md` or `.github/copilot-instructions.md`, read that file wherever these steps name `.claude/CLAUDE.md` or `CLAUDE.md`, in a prompt, the text or a figure, read `.agents/` and `.github/` where step 00 names `.claude/`, and skip the prompt marked _Claude Code only_.
+
 The words used here are explained in the [glossary](../../../.apm/skills/partition-spec/references/glossary.md).
 
 ## The project

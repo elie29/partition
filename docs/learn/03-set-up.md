@@ -59,7 +59,7 @@ or the whole setup as one piece of planned work, as the guide does:
 
 > Open a plan to set up Partition in this project: its configuration, the rules of our entry file moved to scoped rules, a first measure of the budget.
 
-Inside that plan, answer each question it asks. When it stops without a question, or after a validation it asks you for, say _"Go on with the plan."_ When it reaches the rules, say _"Migrate the rules of `CLAUDE.md`."_, naming your own entry file.
+Inside that plan, answer each question it asks. When it stops without a question, or after a validation it asks you for, say _"Go on with the plan."_ When it reaches the rules, say _"Migrate the rules of `CLAUDE.md`."_, naming your own entry file: `AGENTS.md` or `.github/copilot-instructions.md` on Copilot.
 
 **Optional, on the same day.** _"Enable the Partition reminder hook."_ (Claude Code only), and, when your team already has a hand-drawn architecture diagram, _"Turn our draw.io into the model."_
 
@@ -162,8 +162,8 @@ The output is pasted, unedited, into `docs/budget/YYYY-MM-DD.md`, made from the 
    ```
 
 6. The old lines stay in your entry file until you remove them, and it tells you so: while both exist, the rules load twice.
-7. `apm install` and `apm compile` deploy each rule to every assistant in its own format, scoped by its `applyTo`. On Claude Code, each lands in `.claude/rules/`, its `applyTo` turned into `paths:`; in a project compiled with APM 0.38, a rule scoped to a folder stays in that folder's `AGENTS.md`, imported by a `CLAUDE.md` beside it. Never edit the deployed copies: edit the source, install and compile again.
-8. The budget runs again and shows the every-session total before and after. Once you have removed the moved lines, the total goes down, and no rule is listed "without a scope"; the package's instruction is listed as `(instruction)`, `.claude/rules/partition.md`, always on by design: its scope is every file, `**`. In a project compiled with APM 0.38, it is inside `AGENTS.md`, listed as imported by `CLAUDE.md`.
+7. `apm install` and `apm compile` deploy each rule to every assistant in its own format, scoped by its `applyTo`. On Claude Code, each lands in `.claude/rules/`, its `applyTo` turned into `paths:`; in a project compiled with APM 0.38, a rule scoped to a folder stays in that folder's `AGENTS.md`, imported by a `CLAUDE.md` beside it. On Copilot, each lands in `.github/instructions/`, its `applyTo` kept. Never edit the deployed copies: edit the source, install and compile again.
+8. The budget runs again and shows the every-session total before and after. Once you have removed the moved lines, the total goes down, and no rule is listed "without a scope"; the package's instruction is listed as `(instruction)`, `.claude/rules/partition.md` or, on Copilot, `.github/instructions/partition.instructions.md`, always on by design: its scope is every file, `**`. In a project compiled with APM 0.38, it is inside `AGENTS.md`, listed as imported by `CLAUDE.md`.
 
 What stays in the entry file is a map: what the project is, the few rules that hold everywhere, where the rest lives.
 
