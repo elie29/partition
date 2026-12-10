@@ -103,6 +103,8 @@ On Claude Code, `apm install` deploys the instruction to `.claude/rules/partitio
 
 Commit `apm.yml`, `apm.lock.yaml` and the deployed files, so every clone has them. APM ignores `apm_modules/` for you; it is a download folder you can delete, and `apm install` recreates it from the lockfile.
 
+Never edit a deployed file: `apm install` keeps an edited copy, with a warning, and no update reaches it until you move it aside and install again. The instruction and the rule files start their sections at `###` by design, so that a tool gathering them into one file gives each a level-2 heading: when a Markdown linter flags that level, exclude these files from it rather than change them.
+
 **Check the install.** Open a fresh session and ask what the assistant must do before it hands control back. It should answer from the instruction: update the plan first. If it does not, the instruction is not loaded.
 
 ## Update
