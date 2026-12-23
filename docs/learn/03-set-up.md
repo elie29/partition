@@ -31,16 +31,14 @@ No bounded context is asked at setup, and none is listed by hand: each comes fro
 
 ## What you say
 
-**In a terminal, at the root of the project.** With APM 0.39.2 or later (`apm self-update` from an older one), pin a release tag, pick one target per project, then compile:
+**In a terminal, at the root of the project.** With APM 0.39.2 or later (`apm self-update` from an older one), pin a release tag, pick one target per project and install:
 
 ```bash
 # Claude Code
 apm install elie29/partition#<tag> --target claude
-apm compile
 
 # GitHub Copilot
 apm install elie29/partition#<tag> --target copilot
-apm compile
 ```
 
 **Then in a fresh session**, to check the install:
@@ -67,7 +65,7 @@ Inside that plan, answer each question it asks. When it stops without a question
 
 ### The install: the package, and nothing under `docs/`
 
-`apm install` and `apm compile` add what the package ships, and nothing else:
+`apm install` adds what the package ships, and nothing else:
 
 |  | Claude Code | GitHub Copilot |
 | --- | --- | --- |
@@ -75,7 +73,7 @@ Inside that plan, answer each question it asks. When it stops without a question
 | 1 agent | `.claude/agents/spec-auditor.md` | `.github/agents/spec-auditor.agent.md` |
 | 1 always-on instruction | `.claude/rules/partition.md`, scoped to every file (`**`) | `.github/instructions/partition.instructions.md`, scoped to every file (`**`) |
 
-Plus `apm.yml` and `apm.lock.yaml`. On Claude Code, the instruction is a rule file of its own, `.claude/rules/partition.md`, which Claude Code loads at session start; `apm compile` writes no `AGENTS.md` and no `CLAUDE.md` for it, and your own files are untouched. On Copilot, Partition writes no `AGENTS.md` and no `.github/copilot-instructions.md`. There is no `docs/` folder, no `docs/partition.yml`, no plan: nothing runs unasked. Commit `apm.yml`, `apm.lock.yaml` and the deployed files, so every clone has them; `apm_modules/` is a download folder APM ignores for you.
+Plus `apm.yml` and `apm.lock.yaml`. On Claude Code, the instruction is a rule file of its own, `.claude/rules/partition.md`, which Claude Code loads at session start; Partition writes no `AGENTS.md` and no `CLAUDE.md`, and your own files are untouched. On Copilot, Partition writes no `AGENTS.md` and no `.github/copilot-instructions.md`. Run no `apm compile`: since APM 1.0.0, it copies the instruction into `AGENTS.md` on Copilot, a second copy. The README's _Install_ says how to check that the instruction is in one file. There is no `docs/` folder, no `docs/partition.yml`, no plan: nothing runs unasked. Commit `apm.yml`, `apm.lock.yaml` and the deployed files, so every clone has them; `apm_modules/` is a download folder APM ignores for you.
 
 The instruction is loaded when a session starts, which is why the check needs a fresh session: one opened before the install never sees it. The assistant answers from the instruction, not from a skill: update the plan first (tick what is done, set `Resume at`, append the decisions and the blockers), then reply, and never commit, because you commit. If the answer does not say "plan first", the instruction is not loaded: stop there. To answer, it creates nothing.
 
@@ -162,7 +160,7 @@ The output is pasted, unedited, into `docs/budget/YYYY-MM-DD.md`, made from the 
    ```
 
 6. The old lines stay in your entry file until you remove them, and it tells you so: while both exist, the rules load twice.
-7. `apm install` and `apm compile` deploy each rule to every assistant in its own format, scoped by its `applyTo`. On Claude Code, each lands in `.claude/rules/`, its `applyTo` turned into `paths:`; in a project compiled with APM 0.38, a rule scoped to a folder stays in that folder's `AGENTS.md`, imported by a `CLAUDE.md` beside it. On Copilot, each lands in `.github/instructions/`, its `applyTo` kept. Never edit the deployed copies: edit the source, install and compile again.
+7. `apm install` deploys each rule to every assistant in its own format, scoped by its `applyTo`. On Claude Code, each lands in `.claude/rules/`, its `applyTo` turned into `paths:`; in a project compiled with APM 0.38, a rule scoped to a folder stays in that folder's `AGENTS.md`, imported by a `CLAUDE.md` beside it. On Copilot, each lands in `.github/instructions/`, its `applyTo` kept. Never edit the deployed copies: edit the source and install again, with no `apm compile`, which on Copilot would copy the rules into an `AGENTS.md` as well.
 8. The budget runs again and shows the every-session total before and after. Once you have removed the moved lines, the total goes down, and no rule is listed "without a scope"; the package's instruction is listed as `(instruction)`, `.claude/rules/partition.md` or, on Copilot, `.github/instructions/partition.instructions.md`, always on by design: its scope is every file, `**`. In a project compiled with APM 0.38, it is inside `AGENTS.md`, listed as imported by `CLAUDE.md`.
 
 What stays in the entry file is a map: what the project is, the few rules that hold everywhere, where the rest lives.
