@@ -23,7 +23,7 @@
   <circle cx="70" cy="168" r="14" fill="#e8a93a"/>
   <text x="70" y="173.32" class="sans" font-size="15" font-weight="700" fill="#0f1218" text-anchor="middle">A</text>
   <text x="96" y="174" class="sans" font-size="19" font-weight="600" fill="#f5cd7a">You install the package</text>
-  <text x="96" y="197" class="sans" font-size="16" fill="#aab0ba">apm install elie29/partition#&lt;tag&gt; --target claude,copilot, then apm compile for Copilot.</text>
+  <text x="96" y="197" class="sans" font-size="16" fill="#aab0ba">apm install elie29/partition#&lt;tag&gt; --target claude or --target copilot, nothing to compile.</text>
   <text x="96" y="220" class="sans" font-size="16" fill="#aab0ba">Check it in a fresh session: asked what it must do before handing back, it answers “update the plan”.</text>
   <text x="1218" y="197" class="mono" font-size="14" fill="#9aa2ae" text-anchor="end">.claude/ · .github/ · .agents/</text>
   <path d="M70 240L70 264" fill="none" stroke="#7a8291" stroke-width="2.5" marker-end="url(#a)"/>

@@ -4,8 +4,13 @@ All notable changes to this package. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- The README's _Install_ says how to check that the instruction is in one place, whatever the APM version and the assistant: one search lists every file holding it, git-ignored ones included, and must list only the target's instruction. APM 1.0.0 compiles it into `AGENTS.md` on Copilot as well, and on a machine with Claude Code deploys a personal copy to `.claude/rules/partition.md` during a Copilot install; each loads it a second time.
+
 ### Changed
 
+- The install is `apm install` alone, on both targets: run no `apm compile` after it. Since APM 1.0.0, `apm compile` copies the instruction into `AGENTS.md` on Copilot, beside `.github/instructions/partition.instructions.md`, and each scoped project rule into the `AGENTS.md` of its folder, so each loads twice; on Claude Code it writes nothing for Partition. `partition-rules` no longer runs it after migrating the rules. `apm compile --clean` stays in the README's _Update_, for a Claude Code project compiled with APM 0.38. A Copilot project that compiled with APM 1.0.0 deletes the `AGENTS.md` APM wrote, unless it was written by hand.
 - The install asks for APM 0.39.2 or later: 0.39.0 and 0.39.1 refuse a lockfile 0.39.2 wrote. Since APM 0.39, Claude Code receives the always-on instruction from `.claude/rules/partition.md` again, scoped to every file and loaded at session start; `apm compile` writes no `AGENTS.md` and no `CLAUDE.md` for it, and a line `@AGENTS.md` in your own `CLAUDE.md` no longer moves it. A project compiled with APM 0.38 keeps the instruction in `AGENTS.md` until a version changes it; the README's _Update_ then runs `apm compile --clean`, which removes that `AGENTS.md`, so the instruction loads once; you then delete a root `CLAUDE.md` still importing `@AGENTS.md` when APM generated it, and remove only that line when you wrote it. Copilot is unchanged.
 
 ### Fixed
