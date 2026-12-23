@@ -10,7 +10,7 @@ The words used here are explained in the [glossary](../../../.apm/skills/partiti
 
 `partition-commerce` sells products from price lists and bills them. The code is deliberately minimal: it is there for the skills to work on, not to be read.
 
-The finished project is public, with one branch per assistant, each telling the same story commit by commit: [`claude`](https://github.com/elie29/partition-commerce/tree/claude) for Claude Code, [`copilot`](https://github.com/elie29/partition-commerce/tree/copilot) for GitHub Copilot.
+The finished project is public, with one branch per assistant, each telling the same story commit by commit: [`claude`](https://github.com/elie29/partition-commerce/tree/claude) for Claude Code, [`copilot`](https://github.com/elie29/partition-commerce/tree/copilot) for GitHub Copilot. Each ends with two commits this guide does not tell: a GitHub Actions workflow and an end-to-end script. Both start from one scaffold, the first commit of `main`: on `copilot` too, the nine rules sit in `.claude/CLAUDE.md` until step 01 moves them, and what stays goes to `AGENTS.md`.
 
 > **N.B.** `partition-commerce` is the name of the project, not a skill: the skills of the package are the `partition-*` names listed in [where each skill shows](#where-each-skill-shows).
 

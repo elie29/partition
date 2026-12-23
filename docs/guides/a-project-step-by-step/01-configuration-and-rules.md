@@ -59,7 +59,7 @@ flowchart LR
   claude_md[("CLAUDE.md<br/>what the project is")]:::new
   rules[("5 scoped rule files<br/>backend-*")]:::new
   config["docs/partition.yml"]:::new
-  budget["docs/budget/<br/>every session ≈ 1 704 tok"]:::new
+  budget["docs/budget/<br/>every session ≈ 1 795 tok"]:::new
   package["12 partition-* skills, installed"]
 ```
 
