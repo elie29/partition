@@ -10,6 +10,8 @@ The words used here are explained in the [glossary](../../../.apm/skills/partiti
 
 `partition-commerce` sells products from price lists and bills them. The code is deliberately minimal: it is there for the skills to work on, not to be read.
 
+The finished project is public, with one branch per assistant, each telling the same story commit by commit: [`claude`](https://github.com/elie29/partition-commerce/tree/claude) for Claude Code, [`copilot`](https://github.com/elie29/partition-commerce/tree/copilot) for GitHub Copilot.
+
 > **N.B.** `partition-commerce` is the name of the project, not a skill: the skills of the package are the `partition-*` names listed in [where each skill shows](#where-each-skill-shows).
 
 | What          | Choice                                                                                        |
