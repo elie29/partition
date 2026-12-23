@@ -8,6 +8,8 @@ All notable changes to this package. The format follows [Keep a Changelog](https
 
 - The README's _Install_ says how to remove the personal copies APM 1.0.0 deploys for Claude Code during a Copilot install: `apm targets remove claude --local`, which the next `apm install` respects. It said to delete them by hand.
 - The step-by-step guide links the finished project, one branch per assistant: `claude` and `copilot`.
+- The step-by-step guide provides the contracts of the finished project: catalog 2.0.0 and the internal billing contract each differed from it by one description.
+- The step-by-step guide agrees with the branches of the finished project: step 01 shows the baseline `claude` recorded, step 00 pins a tag in its install command, and its README names the two CI commits the guide does not tell and the scaffold both branches start from.
 
 ## [1.2.0] - 2026-12-23
 
