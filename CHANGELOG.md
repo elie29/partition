@@ -4,6 +4,8 @@ All notable changes to this package. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-23
+
 ### Added
 
 - The README's _Install_ says how to check that the instruction is in one place, whatever the APM version and the assistant: one search lists every file holding it, git-ignored ones included, and must list only the target's instruction. APM 1.0.0 compiles it into `AGENTS.md` on Copilot as well, and on a machine with Claude Code deploys a personal copy to `.claude/rules/partition.md` during a Copilot install; each loads it a second time.
