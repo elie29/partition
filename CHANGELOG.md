@@ -4,6 +4,11 @@ All notable changes to this package. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+
+- The README's _Install_ says how to remove the personal copies APM 1.0.0 deploys for Claude Code during a Copilot install: `apm targets remove claude --local`, which the next `apm install` respects. It said to delete them by hand.
+- The step-by-step guide links the finished project, one branch per assistant: `claude` and `copilot`.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

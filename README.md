@@ -111,7 +111,7 @@ Never edit a deployed file: `apm install` keeps an edited copy, with a warning, 
 grep -rlx '### Truth' --exclude-dir=apm_modules --exclude-dir=.git .
 ```
 
-It must list one file, the instruction of your target in the table above. The search also reads the files git ignores: depending on its version, APM can compile the instruction into `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md`, or deploy a personal copy for another assistant it finds on your machine, such as `.claude/rules/partition.md` during a Copilot install. Delete an extra copy APM generated; if the next `apm install` or `apm compile` writes it back, open an issue. Run the search again after each install, compile or APM upgrade.
+It must list one file, the instruction of your target in the table above. The search also reads the files git ignores: depending on its version, APM can compile the instruction into `AGENTS.md`, `CLAUDE.md` or `.github/copilot-instructions.md`, or deploy a personal copy for another assistant it finds on your machine, such as `.claude/rules/partition.md` during a Copilot install. Remove a personal copy with APM, not by hand: `apm targets remove claude --local` (seen with APM 1.0.0, installing for Copilot from inside Claude Code) deletes every file APM wrote for that assistant, the skills included, with their lines in `.git/info/exclude`, and the next `apm install` does not write them back. Delete any other extra copy APM generated; if the next `apm install` or `apm compile` writes it back, open an issue. Run the search again after each install, compile or APM upgrade.
 
 ## Update
 
